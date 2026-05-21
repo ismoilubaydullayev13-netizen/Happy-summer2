@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Summer — Детский лагерь</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style-new.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7ac000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Happy Summer">
+<link rel="apple-touch-icon" href="image.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     LOGIN SCREEN
+══════════════════════════════════════ -->
+<div class="login-screen" id="login-screen">
+
+  <!-- Top bar -->
+  <div class="login-topbar">
+    <div class="login-logo-area">
+      <img src="logo.png" alt="Happy Summer" class="login-logo-img">
+      <div class="login-brand-text">
+        <span class="login-brand-main">Happy Summer</span>
+        <span class="login-brand-dot">°</span>
+      </div>
+    </div>
+    <div class="lang-switcher" id="lang-switcher">
+      <button class="lang-btn active" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="uz">UZ</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
+
+  <!-- Card -->
+  <div class="login-card">
+    <div class="login-card-inner">
+      <h1 class="login-welcome" id="login-welcome">Добро пожаловать!</h1>
+
+      <!-- Tabs -->
+      <div class="login-tabs">
+        <button class="login-tab active" data-role="filial" id="tab-filial">
+          <span id="tab-filial-label">Из Филиала</span>
+        </button>
+        <button class="login-tab" data-role="parent" id="tab-parent">
+          <span id="tab-parent-label">Родитель</span>
+        </button>
+      </div>
+
+      <!-- Dynamic form (rendered by JS) -->
+      <div id="login-form-body"></div>
+    </div>
+  </div>
+
+  <div class="login-footer" id="login-footer">
+    © 2025 Happy Summer · Детский лагерь
+  </div>
+</div>
+
+<!-- ══ MAIN APP (hidden until login) ══ -->
+<div id="main-app" style="display:none">
+
+<!-- ══ HEADER ══ -->
+<header class="header">
+  <div class="header-left">
+    <div class="header-logo"><img src="logo.png" alt="Happy Summer" class="header-logo-img"></div>
+    <div class="header-brand">
+      <div class="header-title">Happy Summer</div>
+      <div class="header-sub">Детский лагерь · Система регистрации</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <!-- Lang switcher -->
+    <div class="main-lang-switcher" id="main-lang-switcher">
+      <button class="main-lang-btn active" data-lang="ru">RU</button>
+      <button class="main-lang-btn" data-lang="uz">UZ</button>
+      <button class="main-lang-btn" data-lang="en">EN</button>
+    </div>
+    <button class="hbtn hbtn-outline" id="btn-scan-qr">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M17 20h3M20 17v3"/></svg>
+      Сканировать QR
+    </button>
+    <button class="hbtn hbtn-solid" id="btn-export-excel">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      Скачать в Excel
+    </button>
+  </div>
+</header>
+
+<!-- ══ APP SHELL: sidebar + content ══ -->
+<div class="app-shell">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="sidebar">
+    <!-- Logo area inside sidebar -->
+    <div class="sidebar-section-label">Навигация</div>
+    <nav class="sidebar-nav">
+      <button class="sidebar-btn active" data-page="dashboard">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Дашборд
+      </button>
+      <button class="sidebar-btn" data-page="registration">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Регистрация
+      </button>
+    </nav>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- ACCORDION: СМЕНЫ -->
+    <div class="acc-header" id="acc-shifts-hdr">
+      <span class="acc-title">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Смены
+      </span>
+      <span class="acc-arrow" id="acc-shifts-arrow">▾</span>
+    </div>
+    <div class="acc-body collapsed" id="acc-shifts-body">
+      <div class="sidebar-shifts" id="sidebar-shifts">
+        <button class="sidebar-shift active" data-shift="1">
+          <span class="ss-num-badge" style="background:#22c55e20;color:#22c55e;border:1.5px solid #22c55e40">1</span>
+          <div class="ss-info"><div class="ss-name">Terra</div><div class="ss-num">Смена 1</div></div>
+          <div class="ss-count" id="ss-count-1">0</div>
+        </button>
+        <button class="sidebar-shift" data-shift="2">
+          <span class="ss-num-badge" style="background:#a855f720;color:#a855f7;border:1.5px solid #a855f740">2</span>
+          <div class="ss-info"><div class="ss-name">Arcana</div><div class="ss-num">Смена 2</div></div>
+          <div class="ss-count" id="ss-count-2">0</div>
+        </button>
+        <button class="sidebar-shift" data-shift="3">
+          <span class="ss-num-badge" style="background:#f9731620;color:#f97316;border:1.5px solid #f9731640">3</span>
+          <div class="ss-info"><div class="ss-name">Aiko</div><div class="ss-num">Смена 3</div></div>
+          <div class="ss-count" id="ss-count-3">0</div>
+        </button>
+        <button class="sidebar-shift" data-shift="4">
+          <span class="ss-num-badge" style="background:#3b82f620;color:#3b82f6;border:1.5px solid #3b82f640">4</span>
+          <div class="ss-info"><div class="ss-name">Lumina</div><div class="ss-num">Смена 4</div></div>
+          <div class="ss-count" id="ss-count-4">0</div>
+        </button>
+        <button class="sidebar-shift" data-shift="5">
+          <span class="ss-num-badge" style="background:#ef444420;color:#ef4444;border:1.5px solid #ef444440">5</span>
+          <div class="ss-info"><div class="ss-name">Nova</div><div class="ss-num">Смена 5</div></div>
+          <div class="ss-count" id="ss-count-5">0</div>
+        </button>
+        <button class="sidebar-shift" data-shift="6">
+          <span class="ss-num-badge" style="background:#6366f120;color:#6366f1;border:1.5px solid #6366f140">6</span>
+          <div class="ss-info"><div class="ss-name">Mindora</div><div class="ss-num">Смена 6</div></div>
+          <div class="ss-count" id="ss-count-6">0</div>
+        </button>
+        <button class="sidebar-shift" data-shift="7">
+          <span class="ss-num-badge" style="background:#0891b220;color:#0891b2;border:1.5px solid #0891b240">7</span>
+          <div class="ss-info"><div class="ss-name">Infinity</div><div class="ss-num">Смена 7</div></div>
+          <div class="ss-count" id="ss-count-7">0</div>
+        </button>
+        <button class="sidebar-shift" data-shift="8">
+          <span class="ss-num-badge" style="background:#ca8a0420;color:#ca8a04;border:1.5px solid #ca8a0440">8</span>
+          <div class="ss-info"><div class="ss-name">Homecoming</div><div class="ss-num">Смена 8</div></div>
+          <div class="ss-count" id="ss-count-8">0</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- ACCORDION: ОТРЯДЫ -->
+    <div class="acc-header" id="acc-squads-hdr">
+      <span class="acc-title">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        Отряды
+      </span>
+      <span class="acc-arrow" id="acc-squads-arrow">▾</span>
+    </div>
+    <div class="acc-body collapsed" id="acc-squads-body">
+      <div class="sidebar-squads" id="sidebar-squads"></div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- ACCORDION: СОТРУДНИКИ -->
+    <div class="acc-header" id="acc-staff-hdr">
+      <span class="acc-title">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        Сотрудники
+      </span>
+      <span class="acc-arrow" id="acc-staff-arrow">▾</span>
+    </div>
+    <div class="acc-body collapsed" id="acc-staff-body">
+      <div class="sidebar-staff" id="sidebar-staff">
+        <button class="sidebar-btn staff-btn" data-role="vojaty">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Вожатый
+        </button>
+        <button class="sidebar-btn staff-btn" data-role="chef">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4c0 1.5-.8 2.8-2 3.5V12h-4V9.5C8.8 8.8 8 7.5 8 6a4 4 0 0 1 4-4z"/><rect x="8" y="12" width="8" height="9" rx="1"/><path d="M8 17h8"/></svg> Повар
+        </button>
+        <button class="sidebar-btn staff-btn" data-role="admin">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg> Администратор
+        </button>
+        <button class="sidebar-btn staff-btn" data-role="security">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Охрана
+        </button>
+        <button class="sidebar-btn staff-btn" data-role="cleaner">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21l9-9"/><path d="M12.5 7.5l4 4L19 9a2.83 2.83 0 0 0-4-4l-2.5 2.5z"/><path d="M15 5L6 14"/></svg> Уборщица
+        </button>
+      </div>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- ACCORDION: КУХНЯ -->
+    <div class="acc-header" id="acc-kitchen-hdr">
+      <span class="acc-title">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+        Кухня
+      </span>
+      <span class="acc-arrow" id="acc-kitchen-arrow">▾</span>
+    </div>
+    <div class="acc-body collapsed" id="acc-kitchen-body">
+      <div class="sidebar-staff" id="sidebar-kitchen">
+        <button class="sidebar-btn kitchen-btn" data-kitchen="menu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg> Меню</button>
+        <button class="sidebar-btn kitchen-btn" data-kitchen="products"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg> Продукты</button>
+        <button class="sidebar-btn kitchen-btn" data-kitchen="income"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> Приход</button>
+        <button class="sidebar-btn kitchen-btn" data-kitchen="remains"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> Остаток</button>
+        <button class="sidebar-btn kitchen-btn" data-kitchen="spoilage"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Порча</button>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ═══ MAIN CONTENT ═══ -->
+  <main class="main-content">
+
+    <!-- ─── DASHBOARD PAGE ─── -->
+    <div class="page active" id="page-dashboard">
+
+      <!-- Mobile smena scroll tabs -->
+      <div class="mobile-smena-bar" id="mobile-smena-bar">
+  <button class="mobile-smena-tab active" data-shift="1"><span class="shift-tab-num" style="background:#22c55e;color:#fff;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-right:4px">1</span> Terra</button>
+             <button class="mobile-smena-tab" data-shift="2"><span class="shift-tab-num" style="background:#a855f7;color:#fff;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-right:4px">2</span> Arcana</button>
+             <button class="mobile-smena-tab" data-shift="3"><span class="shift-tab-num" style="background:#f97316;color:#fff;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-right:4px">3</span> Aiko</button>
+             <button class="mobile-smena-tab" data-shift="4"><span class="shift-tab-num" style="background:#3b82f6;color:#fff;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-right:4px">4</span> Lumina</button>
+             <button class="mobile-smena-tab" data-shift="5"><span class="shift-tab-num" style="background:#ef4444;color:#fff;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-right:4px">5</span> Nova</button>
+             <button class="mobile-smena-tab" data-shift="6"><span class="shift-tab-num" style="background:#6366f1;color:#fff;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-right:4px">6</span> Mindora</button>
+             <button class="mobile-smena-tab" data-shift="7"><span class="shift-tab-num" style="background:#0891b2;color:#fff;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-right:4px">7</span> Infinity</button>
+             <button class="mobile-smena-tab" data-shift="8"><span class="shift-tab-num" style="background:#ca8a04;color:#fff;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-right:4px">8</span> Homecoming</button>
+      </div>
+
+      <!-- Smena hero card -->
+      <div class="smena-hero" id="smena-hero">
+        <div class="smena-hero-left">
+          <div class="smena-hero-badge" id="hero-badge">Смена 1</div>
+          <div class="smena-hero-title" id="hero-title">🌿 Terra</div>
+          <div class="smena-hero-desc" id="hero-desc">Режим выживания on. Джунгли, карты сокровищ и вайб Jumanji с драйвом Uncharted.</div>
+        </div>
+        <button class="hero-reg-btn" id="hero-reg-btn">+ Зарегистрировать</button>
+      </div>
+
+      <!-- Stats row -->
+      <div class="db-stats-row">
+        <div class="db-stat-card">
+          <div class="db-stat-top">
+            <span class="db-stat-icon">👶</span>
+            <span class="db-stat-num" id="db-total">0</span>
+          </div>
+          <div class="db-stat-label">Всего детей</div>
+          <div class="db-stat-sub" id="db-gender">0 мальч. · 0 дев.</div>
+        </div>
+        <div class="db-stat-card">
+          <div class="db-stat-top">
+            <span class="db-stat-icon">🏕️</span>
+            <span class="db-stat-num" id="db-squads-cnt">0</span>
+          </div>
+          <div class="db-stat-label">Отрядов</div>
+          <div class="db-stat-sub">в этой смене</div>
+        </div>
+        <div class="db-stat-card">
+          <div class="db-stat-top">
+            <span class="db-stat-icon">👨‍🏫</span>
+            <span class="db-stat-num" id="db-counselors-cnt">0</span>
+          </div>
+          <div class="db-stat-label">Вожатых</div>
+          <div class="db-stat-sub">2 на отряд</div>
+        </div>
+        <div class="db-stat-card green-card">
+          <div class="db-stat-top">
+            <span class="db-stat-icon">✅</span>
+            <span class="db-stat-num" id="db-sent">0</span>
+          </div>
+          <div class="db-stat-label">Отправлено</div>
+          <div class="db-stat-sub" id="db-sent-pct">0%</div>
+        </div>
+      </div>
+
+      <!-- 3 columns -->
+      <div class="db-cols">
+
+        <!-- ОТРЯД -->
+        <div class="db-col-card">
+          <div class="db-col-header">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Отряд
+          </div>
+          <div id="db-squad-rows"></div>
+        </div>
+
+        <!-- ВОЖАТЫЙ -->
+        <div class="db-col-card">
+          <div class="db-col-header">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            Вожатый
+          </div>
+          <div id="db-counselor-rows"></div>
+        </div>
+
+        <!-- РЕБЁНОК -->
+        <div class="db-col-card">
+          <div class="db-col-header">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Ребёнок
+          </div>
+          <div id="db-child-rows"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ─── STAFF PAGE ─── -->
+    <div class="page" id="page-staff">
+      <div class="staff-hero" id="staff-hero">
+        <div class="staff-hero-icon" id="staff-hero-icon">👨‍🍳</div>
+        <div style="flex:1">
+          <div class="staff-hero-title" id="staff-hero-title">Повар</div>
+          <div class="staff-hero-sub" id="staff-hero-sub">Список сотрудников</div>
+        </div>
+        <button class="hero-reg-btn" id="btn-add-staff-open">+ Добавить</button>
+      </div>
+
+      <!-- FOOD CALCULATOR — shown only for Повар role -->
+      <div id="food-calc-section" style="display:none">
+
+        <!-- Smena selector for food calc -->
+        <div class="food-smena-bar">
+          <span class="food-smena-label">Смена:</span>
+          <div class="food-smena-tabs" id="food-smena-tabs">
+            <button class="food-smena-tab active" data-fshift="all">Все</button>
+            <button class="food-smena-tab" data-fshift="1"><span style="background:#22c55e;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">1</span></button>
+            <button class="food-smena-tab" data-fshift="2"><span style="background:#a855f7;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">2</span></button>
+            <button class="food-smena-tab" data-fshift="3"><span style="background:#f97316;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">3</span></button>
+            <button class="food-smena-tab" data-fshift="4"><span style="background:#3b82f6;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">4</span></button>
+            <button class="food-smena-tab" data-fshift="5"><span style="background:#ef4444;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">5</span></button>
+            <button class="food-smena-tab" data-fshift="6"><span style="background:#6366f1;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">6</span></button>
+            <button class="food-smena-tab" data-fshift="7"><span style="background:#0891b2;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">7</span></button>
+            <button class="food-smena-tab" data-fshift="8"><span style="background:#ca8a04;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">8</span></button>
+          </div>
+        </div>
+
+        <!-- Summary row -->
+        <div class="food-summary-row">
+          <div class="food-sum-card food-sum-main">
+            <div class="food-sum-icon">👶</div>
+            <div class="food-sum-num" id="fc-children">0</div>
+            <div class="food-sum-label">Детей</div>
+          </div>
+          <div class="food-sum-card">
+            <div class="food-sum-icon">🥣</div>
+            <div class="food-sum-num" id="fc-meals">0</div>
+            <div class="food-sum-label">Приёмов пищи/день</div>
+          </div>
+          <div class="food-sum-card">
+            <div class="food-sum-icon">⚖️</div>
+            <div class="food-sum-num" id="fc-total-kg">0 кг</div>
+            <div class="food-sum-label">Продуктов/день</div>
+          </div>
+          <div class="food-sum-card">
+            <div class="food-sum-icon">💧</div>
+            <div class="food-sum-num" id="fc-total-l">0 л</div>
+            <div class="food-sum-label">Жидкостей/день</div>
+          </div>
+        </div>
+
+        <!-- Meal breakdown cards -->
+        <div class="food-meals-grid" id="food-meals-grid"></div>
+
+        <!-- Ingredients total table -->
+        <div class="food-ingredients-card">
+          <div class="food-card-header">
+            <span>📦</span> Итого продуктов на день
+            <span class="food-children-badge" id="fc-badge">0 детей</span>
+          </div>
+          <div class="food-ing-grid" id="food-ing-grid"></div>
+        </div>
+
+      </div>
+
+      <!-- Staff table (hidden for Повар, shown for others) -->
+      <div id="staff-table-section">
+        <div class="staff-table-card">
+          <table class="data-table">
+            <thead id="staff-thead"><tr>
+              <th>#</th><th>Имя</th><th>Телефон</th><th>Смена</th><th>Примечание</th><th></th>
+            </tr></thead>
+            <tbody id="staff-tbody"></tbody>
+          </table>
+          <div class="table-empty" id="staff-empty">
+            <div class="empty-icon" id="staff-empty-icon">👨‍🍳</div>
+            <p>Нет сотрудников</p>
+            <span>Нажмите «+ Добавить» чтобы добавить</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ─── KITCHEN PAGE ─── -->
+    <div class="page" id="page-kitchen">
+
+      <!-- Kitchen inner tabs -->
+      <div class="kitchen-tabs-bar">
+        <button class="kitchen-tab active" data-ktab="menu">📋 Меню</button>
+        <button class="kitchen-tab" data-ktab="products">📦 Продукты</button>
+        <button class="kitchen-tab" data-ktab="income">📥 Приход</button>
+        <button class="kitchen-tab" data-ktab="remains">🗂️ Остаток</button>
+        <button class="kitchen-tab" data-ktab="spoilage">⚠️ Порча</button>
+      </div>
+
+      <!-- МЕНЮ TAB -->
+      <div class="kitchen-tab-content active" id="ktab-menu">
+
+        <!-- Smena filter for menu -->
+        <div class="food-smena-bar" style="margin-bottom:14px">
+          <span class="food-smena-label">Смена:</span>
+          <div class="food-smena-tabs" id="menu-smena-tabs">
+            <button class="food-smena-tab active" data-mshift="all">Все</button>
+            <button class="food-smena-tab" data-mshift="1"><span style="background:#22c55e;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">1</span></button>
+            <button class="food-smena-tab" data-mshift="2"><span style="background:#a855f7;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">2</span></button>
+            <button class="food-smena-tab" data-mshift="3"><span style="background:#f97316;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">3</span></button>
+            <button class="food-smena-tab" data-mshift="4"><span style="background:#3b82f6;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">4</span></button>
+            <button class="food-smena-tab" data-mshift="5"><span style="background:#ef4444;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">5</span></button>
+            <button class="food-smena-tab" data-mshift="6"><span style="background:#6366f1;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">6</span></button>
+            <button class="food-smena-tab" data-mshift="7"><span style="background:#0891b2;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">7</span></button>
+            <button class="food-smena-tab" data-mshift="8"><span style="background:#ca8a04;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">8</span></button>
+          </div>
+        </div>
+
+        <!-- Children count badge -->
+        <div class="menu-children-info" id="menu-children-info">
+          <span class="mci-icon">👶</span>
+          <span id="menu-child-count">0</span> детей
+          <span class="mci-sep">·</span>
+          <span id="menu-shift-label">Все смены</span>
+        </div>
+
+        <!-- 4 Meal cards grid -->
+        <div class="menu-grid" id="menu-grid"></div>
+
+      </div>
+
+      <!-- ПРОДУКТЫ TAB -->
+      <div class="kitchen-tab-content" id="ktab-products">
+        <div class="food-smena-bar" style="margin-bottom:14px">
+          <span class="food-smena-label">Смена:</span>
+          <div class="food-smena-tabs" id="prod-smena-tabs">
+            <button class="food-smena-tab active" data-pshift="all">Все</button>
+            <button class="food-smena-tab" data-pshift="1"><span style="background:#22c55e;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">1</span></button>
+            <button class="food-smena-tab" data-pshift="2"><span style="background:#a855f7;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">2</span></button>
+            <button class="food-smena-tab" data-pshift="3"><span style="background:#f97316;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">3</span></button>
+            <button class="food-smena-tab" data-pshift="4"><span style="background:#3b82f6;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">4</span></button>
+            <button class="food-smena-tab" data-pshift="5"><span style="background:#ef4444;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">5</span></button>
+            <button class="food-smena-tab" data-pshift="6"><span style="background:#6366f1;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">6</span></button>
+            <button class="food-smena-tab" data-pshift="7"><span style="background:#0891b2;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">7</span></button>
+            <button class="food-smena-tab" data-pshift="8"><span style="background:#ca8a04;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:800">8</span></button>
+          </div>
+        </div>
+        <div class="food-summary-row" id="prod-summary-row"></div>
+        <div class="food-ingredients-card">
+          <div class="food-card-header">
+            <span>📦</span> Итого продуктов на день
+            <span class="food-children-badge" id="prod-badge">0 детей</span>
+          </div>
+          <div class="food-ing-grid" id="prod-ing-grid"></div>
+        </div>
+      </div>
+
+      <!-- ПРИХОД TAB -->
+      <div class="kitchen-tab-content" id="ktab-income">
+        <div class="stock-header-row">
+          <div class="stock-header-info">
+            <span class="stock-icon">📥</span>
+            <div>
+              <div class="stock-title">Приход продуктов</div>
+              <div class="stock-sub">Выберите товар и введите количество</div>
+            </div>
+          </div>
+        </div>
+        <div class="stock-summary-row" id="income-summary"></div>
+
+        <!-- Product catalog area (rendered by JS) -->
+        <div id="income-catalog-area"></div>
+
+        <!-- History table label (rendered by JS) -->
+        <div id="income-history-label"></div>
+
+        <div class="stock-table-card">
+          <table class="data-table">
+            <thead><tr>
+              <th style="width:48px">#</th>
+              <th>Продукт</th>
+              <th>Количество</th>
+              <th>Единица</th>
+              <th>Дата</th>
+              <th>Поставщик</th>
+              <th>Примечание</th>
+              <th style="width:80px"></th>
+            </tr></thead>
+            <tbody id="income-tbody"></tbody>
+          </table>
+          <div class="table-empty" id="income-empty">
+            <div class="empty-icon">📥</div>
+            <p>Нет записей о приходе</p>
+            <span>Выберите товар выше и нажмите «+ Приход»</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ОСТАТОК TAB -->
+      <div class="kitchen-tab-content" id="ktab-remains">
+        <div class="stock-header-row">
+          <div class="stock-header-info">
+            <span class="stock-icon">🗂️</span>
+            <div>
+              <div class="stock-title">Остаток продуктов</div>
+              <div class="stock-sub">Текущий остаток на складе кухни</div>
+            </div>
+          </div>
+          <span style="font-size:12px;color:rgba(255,255,255,.7);background:rgba(255,255,255,.15);padding:5px 12px;border-radius:20px">Автоматически из Прихода</span>
+        </div>
+        <div class="stock-summary-row" id="remains-summary"></div>
+        <div class="stock-table-card">
+          <table class="data-table">
+            <thead><tr>
+              <th>#</th><th>Продукт</th><th>Остаток</th><th>Единица</th>
+              <th>Дата учёта</th><th>Норма/день</th><th>Хватит на</th><th></th>
+            </tr></thead>
+            <tbody id="remains-tbody"></tbody>
+          </table>
+          <div class="table-empty" id="remains-empty">
+            <div class="empty-icon">🗂️</div>
+            <p>Нет записей об остатке</p>
+            <span>Нажмите «+ Добавить запись»</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ПОРЧА TAB -->
+      <div class="kitchen-tab-content" id="ktab-spoilage">
+        <div class="stock-header-row">
+          <div class="stock-header-info">
+            <span class="stock-icon">⚠️</span>
+            <div>
+              <div class="stock-title">Порча продуктов</div>
+              <div class="stock-sub">Фиксация испорченных или списанных продуктов</div>
+            </div>
+          </div>
+          <button class="hero-reg-btn" id="btn-add-spoilage" style="background:#dc2626">+ Добавить запись</button>
+        </div>
+        <div class="stock-summary-row" id="spoilage-summary"></div>
+        <div class="stock-table-card">
+          <table class="data-table">
+            <thead><tr>
+              <th>#</th><th>Продукт</th><th>Кол-во</th><th>Единица</th>
+              <th>Дата</th><th>Причина</th><th>Ответственный</th><th></th>
+            </tr></thead>
+            <tbody id="spoilage-tbody"></tbody>
+          </table>
+          <div class="table-empty" id="spoilage-empty">
+            <div class="empty-icon">⚠️</div>
+            <p>Нет записей о порче</p>
+            <span>Нажмите «+ Добавить запись»</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- ─── REGISTRATION PAGE ─── -->
+    <div class="page" id="page-registration">
+      <div class="reg-layout">
+
+        <!-- Form -->
+        <div class="reg-form-card">
+          <div class="reg-form-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Регистрация ребёнка
+          </div>
+
+          <div class="form-row-2">
+            <div class="fgroup"><label>Смена</label>
+              <select id="f-shift">
+                <option value="1">Terra · Смена 1</option><option value="2">Arcana · Смена 2</option>
+                <option value="3">Aiko · Смена 3</option><option value="4">Lumina · Смена 4</option>
+                <option value="5">Nova · Смена 5</option><option value="6">Mindora · Смена 6</option>
+                <option value="7">Infinity · Смена 7</option><option value="8">Homecoming · Смена 8</option>
+              </select>
+            </div>
+            <div class="fgroup"><label>Отряд</label><select id="f-squad"></select></div>
+          </div>
+          <div class="form-row-2">
+            <div class="fgroup"><label>Пол</label>
+              <select id="f-gender"><option value="М">👦 Мальчик</option><option value="Ж">👧 Девочка</option></select>
+            </div>
+            <div class="fgroup"><label>Дата рождения</label><input type="date" id="f-birthdate"></div>
+          </div>
+          <div class="fgroup-section">Ф.И.О Ребёнка</div>
+          <div class="fgroup"><input type="text" id="f-last" placeholder="Фамилия"></div>
+          <div class="fgroup"><input type="text" id="f-first" placeholder="Имя"></div>
+          <div class="fgroup"><input type="text" id="f-middle" placeholder="Отчество"></div>
+          <div class="form-row-2">
+            <div class="fgroup"><label>Договор №</label><input type="text" id="f-contract" placeholder="12345/25"></div>
+            <div class="fgroup"><label>Тип</label>
+              <select id="f-client-type"><option>Физическое</option><option>Юридическое</option></select>
+            </div>
+          </div>
+          <div class="fgroup"><label>Контактное лицо</label><input type="text" id="f-guardian" placeholder="Ф.И.О родителя"></div>
+          <div class="fgroup"><label>Контактный номер</label><input type="tel" id="f-phone" placeholder="+998 90 000-00-00"></div>
+          <button class="btn-add" id="btn-add-child">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            Добавить ребёнка
+          </button>
+        </div>
+
+        <!-- Table side -->
+        <div class="reg-table-side">
+          <div class="table-topbar">
+            <div class="table-title" id="table-title">Смена 1 · Terra</div>
+            <div class="table-actions">
+              <div class="search-box">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="search-input" placeholder="Поиск...">
+              </div>
+              <select id="filter-squad-right" class="filter-sm"></select>
+              <select id="filter-status-right" class="filter-sm">
+                <option value="">Все</option>
+                <option value="Отправлен">Отправлен</option>
+                <option value="Не отправлен">Не отправлен</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr>
+                <th>#</th><th>Отряд</th><th>Ф.И.О</th><th>Пол</th>
+                <th>Возраст</th><th>Дата рожд.</th><th>Договор</th>
+                <th>Контакты</th><th>Статус</th><th>QR</th><th></th>
+              </tr></thead>
+              <tbody id="children-tbody"></tbody>
+            </table>
+          </div>
+          <div class="table-empty" id="table-empty">
+            <div class="empty-icon">🌞</div>
+            <p>Нет записей</p>
+            <span>Добавьте участника через форму</span>
+          </div>
+          <div class="table-footer">
+            <span id="table-count-label">0 записей</span>
+            <div class="pagination">
+              <button class="page-btn" id="btn-prev-page" disabled>← Назад</button>
+              <button class="page-btn page-active" id="btn-next-page">Далее →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- QR MODAL -->
+<div class="modal-overlay" id="modal-qr">
+  <div class="modal" style="max-width:340px">
+    <div class="modal-header"><h3>QR-код</h3><button class="modal-close" id="qr-close">✕</button></div>
+    <div style="text-align:center;padding:24px 24px 20px">
+      <div id="qr-display" style="display:inline-block;padding:14px;background:#fff;border-radius:12px;margin-bottom:14px;border:1px solid #e5e7eb"></div>
+      <div id="qr-name" style="font-weight:800;font-size:15px;margin-bottom:3px"></div>
+      <div id="qr-meta" style="color:#6b7280;font-size:12px;margin-bottom:18px"></div>
+      <button class="btn-add" id="btn-dl-qr" style="width:auto;padding:10px 28px;margin:0 auto">⬇️ Скачать PNG</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="modal-edit">
+  <div class="modal">
+    <div class="modal-header"><h3>Редактировать</h3><button class="modal-close" id="edit-close">✕</button></div>
+    <div style="padding:20px">
+      <div class="form-row-2">
+        <div class="fgroup"><label>Смена</label>
+          <select id="ef-shift">
+            <option value="1">Terra · Смена 1</option><option value="2">Arcana · Смена 2</option>
+            <option value="3">Aiko · Смена 3</option><option value="4">Lumina · Смена 4</option>
+            <option value="5">Nova · Смена 5</option><option value="6">Mindora · Смена 6</option>
+            <option value="7">Infinity · Смена 7</option><option value="8">Homecoming · Смена 8</option>
+          </select>
+        </div>
+        <div class="fgroup"><label>Отряд</label><select id="ef-squad"></select></div>
+      </div>
+      <div class="form-row-2">
+        <div class="fgroup"><label>Фамилия</label><input type="text" id="ef-last"></div>
+        <div class="fgroup"><label>Имя</label><input type="text" id="ef-first"></div>
+      </div>
+      <div class="form-row-2">
+        <div class="fgroup"><label>Отчество</label><input type="text" id="ef-middle"></div>
+        <div class="fgroup"><label>Пол</label>
+          <select id="ef-gender"><option value="М">👦 Мальчик</option><option value="Ж">👧 Девочка</option></select>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="fgroup"><label>Дата рождения</label><input type="date" id="ef-birthdate"></div>
+        <div class="fgroup"><label>Договор №</label><input type="text" id="ef-contract"></div>
+      </div>
+      <div class="form-row-2">
+        <div class="fgroup"><label>Тип</label>
+          <select id="ef-type"><option>Физическое</option><option>Юридическое</option></select>
+        </div>
+        <div class="fgroup"><label>Статус</label>
+          <select id="ef-status"><option>Не отправлен</option><option>Отправлен</option></select>
+        </div>
+      </div>
+      <div class="fgroup"><label>Контактное лицо</label><input type="text" id="ef-guardian"></div>
+      <div class="fgroup"><label>Контактный номер</label><input type="tel" id="ef-phone"></div>
+    </div>
+    <div class="modal-footer-btns">
+      <button class="btn-cancel" id="edit-cancel">Отмена</button>
+      <button class="btn-add" id="edit-save" style="width:auto;padding:10px 24px">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- RENAME COUNSELOR MODAL -->
+<div class="modal-overlay" id="modal-rename">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-header"><h3>Изменить имя вожатого</h3><button class="modal-close" id="rename-close">✕</button></div>
+    <div style="padding:20px">
+      <div class="fgroup">
+        <label>Новое имя</label>
+        <input type="text" id="rename-input" placeholder="Фамилия Имя">
+      </div>
+      <div class="fgroup">
+        <label>Новый номер телефона</label>
+        <input type="tel" id="rename-phone" placeholder="+998 90 000-00-00">
+      </div>
+    </div>
+    <div class="modal-footer-btns">
+      <button class="btn-cancel" id="rename-cancel">Отмена</button>
+      <button class="btn-add" id="rename-save" style="width:auto;padding:10px 24px">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- STOCK ENTRY MODAL (Приход / Остаток / Порча) -->
+<div class="modal-overlay" id="modal-stock">
+  <div class="modal" style="max-width:440px">
+    <div class="modal-header">
+      <h3 id="stock-modal-title">📥 Добавить запись</h3>
+      <button class="modal-close" id="stock-close">✕</button>
+    </div>
+    <div style="padding:20px;display:flex;flex-direction:column;gap:10px">
+      <div class="form-row-2">
+        <div class="fgroup" style="grid-column:1/-1">
+          <label>Продукт</label>
+          <input type="text" id="stock-product" placeholder="Название продукта..." list="stock-products-list">
+          <datalist id="stock-products-list"></datalist>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="fgroup">
+          <label id="stock-amount-label">Количество</label>
+          <input type="number" id="stock-amount" placeholder="0" min="0" step="0.1">
+        </div>
+        <div class="fgroup">
+          <label>Единица</label>
+          <select id="stock-unit">
+            <option value="кг">кг</option>
+            <option value="г">г</option>
+            <option value="л">л</option>
+            <option value="мл">мл</option>
+            <option value="шт">шт</option>
+            <option value="упак">упак</option>
+          </select>
+        </div>
+      </div>
+      <div class="fgroup">
+        <label>Дата</label>
+        <input type="date" id="stock-date">
+      </div>
+      <div class="fgroup" id="stock-extra-field">
+        <label id="stock-extra-label">Поставщик</label>
+        <input type="text" id="stock-extra" placeholder="">
+      </div>
+      <div class="fgroup">
+        <label id="stock-note-label">Примечание</label>
+        <input type="text" id="stock-note" placeholder="Необязательно">
+      </div>
+    </div>
+    <div class="modal-footer-btns">
+      <button class="btn-cancel" id="stock-cancel">Отмена</button>
+      <button class="btn-add" id="stock-save" style="width:auto;padding:10px 24px">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- MEAL FULL EDITOR MODAL -->
+<div class="modal-overlay" id="modal-meal-editor">
+  <div class="modal meal-editor-modal">
+    <div class="modal-header">
+      <h3 id="meal-editor-title">✏️ Изменить</h3>
+      <button class="modal-close" id="meal-editor-close">✕</button>
+    </div>
+    <div id="meal-editor-body" style="padding:16px;overflow-y:auto;max-height:65vh"></div>
+    <div class="modal-footer-btns">
+      <button class="btn-cancel" id="meal-editor-cancel">Отмена</button>
+      <button class="btn-add" id="meal-editor-save" style="width:auto;padding:10px 28px">💾 Сохранить всё</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD STAFF MODAL -->
+<div class="modal-overlay" id="modal-staff">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-header">
+      <h3 id="staff-modal-title">Добавить повара</h3>
+      <button class="modal-close" id="staff-modal-close">✕</button>
+    </div>
+    <div style="padding:20px">
+      <div class="fgroup"><label>Имя</label><input type="text" id="sf-name" placeholder="Фамилия Имя Отчество"></div>
+      <div class="fgroup"><label>Телефон</label><input type="tel" id="sf-phone" placeholder="+998 90 000-00-00"></div>
+      <div class="fgroup"><label>Смена</label>
+        <select id="sf-shift">
+          <option value="">Все смены</option>
+          <option value="1">Terra · Смена 1</option><option value="2">Arcana · Смена 2</option>
+          <option value="3">Aiko · Смена 3</option><option value="4">Lumina · Смена 4</option>
+          <option value="5">Nova · Смена 5</option><option value="6">Mindora · Смена 6</option>
+          <option value="7">Infinity · Смена 7</option><option value="8">Homecoming · Смена 8</option>
+        </select>
+      </div>
+      <div class="fgroup"><label>Telegram username</label><input type="text" id="sf-tg" placeholder="@username"></div>
+      <div class="fgroup"><label>Примечание</label><input type="text" id="sf-note" placeholder="Необязательно"></div>
+    </div>
+    <div class="modal-footer-btns">
+      <button class="btn-cancel" id="staff-modal-cancel">Отмена</button>
+      <button class="btn-add" id="staff-modal-save" style="width:auto;padding:10px 24px">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- TG MODAL -->
+<div class="modal-overlay" id="modal-tg">
+  <div class="modal" style="max-width:360px">
+    <div class="modal-header">
+      <h3>📱 Telegram аккаунт</h3>
+      <button class="modal-close" id="tg-modal-close">✕</button>
+    </div>
+    <div style="padding:20px">
+      <div style="font-size:13px;color:var(--text-3);margin-bottom:14px">Сотрудник: <strong id="tg-name-display"></strong></div>
+      <div class="fgroup">
+        <label>Telegram username</label>
+        <input type="text" id="tg-input" placeholder="@username или username">
+      </div>
+      <div style="font-size:11px;color:var(--text-4);margin-top:4px">Без @ тоже принимается. Ссылка откроется в Telegram.</div>
+    </div>
+    <div class="modal-footer-btns">
+      <button class="btn-cancel" id="tg-modal-cancel">Отмена</button>
+      <button class="btn-add" id="tg-modal-save" style="width:auto;padding:10px 24px;background:#0088cc">💾 Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- STAFF QR MODAL -->
+<div class="modal-overlay" id="modal-staff-qr">
+  <div class="modal" style="max-width:320px">
+    <div class="modal-header">
+      <h3>📱 QR сотрудника</h3>
+      <button class="modal-close" id="staff-qr-close">✕</button>
+    </div>
+    <div style="text-align:center;padding:24px 20px 16px">
+      <div id="staff-qr-role" style="font-size:13px;color:var(--text-3);margin-bottom:4px"></div>
+      <div id="staff-qr-name" style="font-weight:800;font-size:16px;margin-bottom:14px"></div>
+      <div id="staff-qr-display" style="display:inline-block;padding:14px;background:#fff;border-radius:12px;border:1px solid var(--border);margin-bottom:16px"></div>
+      <br>
+      <button class="btn-add" id="btn-dl-staff-qr" style="width:auto;padding:9px 24px;margin:0 auto">⬇️ Скачать PNG</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(()=>{}); });
+}
+</script>
+<!-- ══ MOBILE DRAWER ══ -->
+<div class="mob-overlay" id="mob-overlay"></div>
+<div class="mob-drawer" id="mob-drawer">
+  <div class="mob-drawer-header">
+    <div class="mob-drawer-logo">
+      <img src="logo.png" alt="" class="mob-drawer-logo-img">
+      <span class="mob-drawer-title">Happy Summer</span>
+    </div>
+    <button class="mob-drawer-close" id="mob-drawer-close">✕</button>
+  </div>
+  <div class="mob-drawer-body">
+
+    <!-- NAV LINKS -->
+    <div class="mob-section-label" id="mob-nav-label">Навигация</div>
+    <div id="mob-nav-links">
+      <button class="mob-nav-btn" data-page="dashboard">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span id="mob-lbl-dashboard">Дашборд</span>
+      </button>
+      <button class="mob-nav-btn" data-page="registration">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        <span id="mob-lbl-registration">Регистрация</span>
+      </button>
+    </div>
+
+    <div class="mob-divider"></div>
+
+    <!-- SMENY -->
+    <div class="mob-acc-header" id="mob-acc-shifts">
+      <span id="mob-lbl-shifts">Смены</span>
+      <span class="mob-acc-arrow">▾</span>
+    </div>
+    <div class="mob-acc-body" id="mob-shifts-body">
+      <button class="mob-shift-btn" data-shift="1"><span class="mob-shift-num" style="background:#22c55e;color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0">1</span> Terra</button>
+      <button class="mob-shift-btn" data-shift="2"><span class="mob-shift-num" style="background:#a855f7;color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0">2</span> Arcana</button>
+      <button class="mob-shift-btn" data-shift="3"><span class="mob-shift-num" style="background:#f97316;color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0">3</span> Aiko</button>
+      <button class="mob-shift-btn" data-shift="4"><span class="mob-shift-num" style="background:#3b82f6;color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0">4</span> Lumina</button>
+      <button class="mob-shift-btn" data-shift="5"><span class="mob-shift-num" style="background:#ef4444;color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0">5</span> Nova</button>
+      <button class="mob-shift-btn" data-shift="6"><span class="mob-shift-num" style="background:#6366f1;color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0">6</span> Mindora</button>
+      <button class="mob-shift-btn" data-shift="7"><span class="mob-shift-num" style="background:#0891b2;color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0">7</span> Infinity</button>
+      <button class="mob-shift-btn" data-shift="8"><span class="mob-shift-num" style="background:#ca8a04;color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0">8</span> Homecoming</button>
+    </div>
+
+    <div class="mob-divider"></div>
+
+    <!-- XODIMLAR -->
+    <div class="mob-acc-header" id="mob-acc-staff">
+      <span id="mob-lbl-staff">Сотрудники</span>
+      <span class="mob-acc-arrow">▾</span>
+    </div>
+    <div class="mob-acc-body" id="mob-staff-body">
+      <button class="mob-staff-btn" data-role="vojaty"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Вожатый</button>
+      <button class="mob-staff-btn" data-role="chef"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="6" r="4"/><path d="M8 10v2c0 2.2 1.8 4 4 4s4-1.8 4-4v-2"/><rect x="8" y="16" width="8" height="5" rx="1"/></svg> Повар</button>
+      <button class="mob-staff-btn" data-role="admin"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg> Администратор</button>
+      <button class="mob-staff-btn" data-role="security"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Охрана</button>
+      <button class="mob-staff-btn" data-role="cleaner"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21l9-9"/><path d="M12.5 7.5l4 4L19 9a2.83 2.83 0 0 0-4-4l-2.5 2.5z"/><path d="M15 5L6 14"/></svg> Уборщица</button>
+    </div>
+
+    <div class="mob-divider"></div>
+
+    <!-- OSHXONA -->
+    <div class="mob-acc-header" id="mob-acc-kitchen">
+      <span id="mob-lbl-kitchen">Кухня</span>
+      <span class="mob-acc-arrow">▾</span>
+    </div>
+    <div class="mob-acc-body" id="mob-kitchen-body">
+      <button class="mob-kitchen-btn" data-kitchen="menu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg> Меню</button>
+      <button class="mob-kitchen-btn" data-kitchen="products"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg> Продукты</button>
+      <button class="mob-kitchen-btn" data-kitchen="income"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> Приход</button>
+      <button class="mob-kitchen-btn" data-kitchen="remains"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> Остаток</button>
+      <button class="mob-kitchen-btn" data-kitchen="spoilage"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Порча</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ MOBILE MENU BUTTON (added to bottom nav via JS) ══ -->
+</div><!-- /main-app -->
+</body>
+</html>
